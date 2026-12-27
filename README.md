@@ -1,12 +1,18 @@
 # Music mood classification
 
-I trained a PyTorch model to classify music clips as happy or sad.
+I used 1,873 music clips to classify mood with a convolutional network and a recurrent network with attention. Accuracy fell from 95% on training data to 55% on validation data.
 
 [View the project on my website](https://www.kshitijdesai.com/projects/kaggle-hackathons)
 
-## How it works
+## Approach
 
-Convolutional layers pick up patterns in the audio. A bidirectional recurrent layer uses the sequence of those patterns to predict the mood of the clip.
+I split 1,045 sad and 828 happy clips into 1,498 training and 375 validation clips. Adding noise to copies of the training clips gave me 4,494 training examples.
+
+I extracted 13 Mel-frequency cepstral coefficients from each five-second input. One branch used convolutions to identify local patterns. A bidirectional long short-term memory network used attention to weight different parts of the clip. I combined both outputs to predict mood.
+
+## Results
+
+After 100 epochs, the model achieved a macro F1 score of 0.54 on validation data. The gap between training and validation accuracy showed substantial overfitting.
 
 ## Run on Kaggle
 
