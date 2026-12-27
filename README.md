@@ -1,6 +1,6 @@
 # Music mood classification
 
-I used 1,873 music clips to classify mood with a convolutional network and a recurrent network with attention. Accuracy fell from 95% on training data to 55% on validation data.
+I trained a neural network to classify music as happy or sad. It classified 55% of 375 validation clips correctly.
 
 [View the project on my website](https://www.kshitijdesai.com/projects/kaggle-hackathons)
 
